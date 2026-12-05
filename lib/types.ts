@@ -1,0 +1,12 @@
+export type Channel = "Email" | "SMS";
+export type CampaignStatus = "Draft" | "Scheduled" | "Sent";
+export type Condition = { field: string; operator: string; value: string };
+export type Variant = { name: string; subject: string; content: string; split: number };
+export type CampaignStats = { recipients: number; delivered: number; opens: number; clicks: number; conversions: number; revenue: number };
+export type Campaign = { _id: string; key: string; name: string; channel: Channel; status: CampaignStatus; subject: string; previewText: string; content: string; audienceKey: string; audienceName: string; scheduledAt?: string; sentAt?: string; variants: Variant[]; stats: CampaignStats; tags: string[]; createdAt?: string; updatedAt?: string };
+export type Segment = { _id: string; key: string; name: string; description: string; conditions: Condition[]; profileCount: number; updatedAt?: string };
+export type FlowStep = { id: string; type: string; title: string; delay: string; body: string };
+export type Flow = { _id: string; key: string; name: string; status: "Draft" | "Live" | "Paused"; trigger: string; audienceKey: string; steps: FlowStep[]; metrics: { active: number; revenue: number; conversion: number }; updatedAt?: string };
+export type Template = { _id: string; key: string; name: string; category: string; channel: Channel; subject: string; previewText: string; content: string; updatedAt?: string };
+export type Profile = { _id: string; key: string; name: string; email: string; city: string; lifecycle: string; lastOrder: string; totalSpent: number; orders: number; tags: string[] };
+export type RunSummary = { _id: string; campaignKey: string; campaignName: string; channel: Channel; runAt: string; metrics: CampaignStats };
