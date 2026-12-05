@@ -31,5 +31,6 @@ This project never sends email or SMS, calls carriers, connects to a marketing p
     npm run lint
     npm run typecheck
     npm test
+    npm run test:smoke # while the production server is running
     npm run build
     npm run seed # safe to run repeatedly

@@ -15,5 +15,6 @@ describe("deterministic demo metrics", () => {
   });
   it("returns zero conversions for an empty audience", () => {
     expect(deterministicMetrics("empty", 0)).toMatchObject({ recipients: 0, delivered: 0, conversions: 0, revenue: 0 });
+    expect(deterministicMetrics("one-profile", 1).conversions).toBe(0);
   });
 });
